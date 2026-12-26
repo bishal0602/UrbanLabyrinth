@@ -16,34 +16,23 @@ class Boundary:
 		self.point = point
 		self.plane = plane
 
-func generate_boundary_planes(points:PackedVector3Array) -> Array[Boundary]:
-	var boundaries: Array[Boundary];
-	var size := points.size()
-	#TODO: Check for empty or too less values
-	
-	var start := points[0]
-	var end := points[-1]
-	
-	var turn_distance := 0.5
-	
-	for i in size:
-		if(i==(size-2)):
-			var turning_point = end
-			var turn_vector := (points[i]-end).normalized()
-			var turn_boundary = Plane(turn_vector,turning_point)
-			
-			boundaries.push_back(Boundary.new(turning_point, turn_boundary))		
-			break 
-			
-		var a = points[i]
-		var b = points[i+1]
-		
-		var turn_vector := (a-b).normalized()
-		var turning_point :Vector3= (b+turn_vector*turn_distance)
-		var turn_boundary = Plane(turn_vector, turning_point)
-
-		boundaries.push_back(Boundary.new(turning_point, turn_boundary))
-		
+func generate_boundary_planes(path_points: PackedVector3Array) -> Array[Boundary]:
+	var boundaries: Array[Boundary] = []
+	# An empty or already-complete path needs no turning planes. Remove
+	# coincident points so that every Plane has a nonzero normal.
+	var distinct_points := PackedVector3Array()
+	for point in path_points:
+		if distinct_points.is_empty() or not point.is_equal_approx(distinct_points[-1]):
+			distinct_points.push_back(point)
+	for i in range(distinct_points.size() - 1):
+		var a := distinct_points[i]
+		var b := distinct_points[i + 1]
+		var turn_vector := (a - b).normalized()
+		var turning_point := b
+		if i < distinct_points.size() - 2:
+			# Never move the turning plane behind the start of a short segment.
+			turning_point += turn_vector * minf(0.5, a.distance_to(b) * 0.5)
+		boundaries.push_back(Boundary.new(turning_point, Plane(turn_vector, turning_point)))
 	return boundaries
 
 func _astar():
@@ -97,7 +86,9 @@ func _connect_points():
 							get_child(current_id).material_override = green_material
 							get_child(neighbor_id).material_override = green_material
 
-func find_path(from:Vector3, to:Vector3)-> PackedVector3Array:
+func find_path(from: Vector3, to: Vector3) -> PackedVector3Array:
+	if astar.get_point_count() == 0:
+		return PackedVector3Array()
 	var start_id = astar.get_closest_point(from)
 	var end_id = astar.get_closest_point(to)
 	

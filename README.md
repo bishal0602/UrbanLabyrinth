@@ -10,6 +10,11 @@ Urban Labyrinth offers a detailed 3D simulation of the Pulchowk Campus, designed
 
 ## Key Features
 
+### Campus Explorer
+Start in an interactive top-down view of the existing campus geometry. Drag to pan, use the zoom buttons or mouse wheel, and select a landmark on the map or from the list. **Walk there** follows the current campus navigation mesh to a point near that building. The original driving, parking and flyover modes are still available.
+
+This is a schematic campus recreation, not an official survey or accessibility map. Building labels are derived from the existing scene. Walking routes follow the existing road/parking mesh and end near a landmark, not inside a building.
+
 ### Detailed 3D simulation of the Pulchowk Campus
 Experience a vivid portrayal of Pulchowk Campus in detailed 3D simulation.
 <p align="center">
@@ -31,6 +36,12 @@ Efficiently navigate through the campus using the A* pathfinding algorithm..
 
 ## Controls
 
+### Map and walking
+- Select **Map**, or press `M`. Drag to pan, scroll or use **+ / −** to zoom, and use **Fit map** to reset.
+- Select a building marker or the landmark list; choose **Centre landmark** or **Walk there**.
+- Select **Walk**, or press `F`. Use `W/S` to walk forward/back, `A/D` to turn, or the arrow keys and onscreen movement controls. Moving manually cancels automatic walking.
+- **Tour** restores the original flyover. Escape returns to the map.
+
 ### Drive Mode
 - Press `X` to enter Drive Mode.
 - Use arrow keys to drive and turn.
@@ -49,6 +60,9 @@ Download the executable file from the [releases](https://github.com/bishal0602/U
   <img src="https://github.com/bishal0602/UrbanLabyrinth/assets/106395844/4c7c5a1e-879c-40aa-a31c-403467e5871b" alt="Download UrbanLabyrinth.exe" width="80" />
 </a>
 
+### Browser preview
+The Web export preset is available for Godot 4.2.x. See [browser build and hosting instructions](docs/WEB.md) for local preview and compatibility requirements.
+
 ### Building from Source
 For other operating systems or if you prefer building from source:
 
@@ -58,10 +72,31 @@ For other operating systems or if you prefer building from source:
    ```
 
 2. **Open in Godot Engine:**
-   Open the project in [Godot Engine](https://godotengine.org/).
+   Open `src/project.godot` in [Godot Engine](https://godotengine.org/) 4.2.x.
 
 3. **Build and Run:**
    Use Godot's built-in tools to build and run the project.
+
+## Regression checks
+
+Run the focused tests without importing campus art or audio:
+
+```sh
+GODOT_BIN=godot ./scripts/test-core.sh
+```
+
+For the full campus entry-point check, run these with the matching Godot executable and imported assets:
+
+```sh
+godot --headless --path src res://tests/test_navigation.tscn
+godot --headless --path src res://tests/test_campus_explorer.tscn
+```
+
+The first checks the existing car and navigation edge cases; the second exercises the actual campus entry point, map controls, landmark selection, walking, and return to the original modes.
+
+## Geographic accuracy and future assets
+
+The new labels and map are based on the existing scene nodes. No unverified new building footprints or textures have been added. To replace approximate architecture incrementally, use permission-cleared campus survey coordinates and photographs (or approved drone photogrammetry), align each model with its surveyed footprint, preserve collision and navigation geometry, and validate the landmark locations with campus users. Document asset attribution and reuse permissions before publishing updated meshes.
 
 ## Contributors
 - [@bhuwantechnical](https://github.com/bhuwantechnical)

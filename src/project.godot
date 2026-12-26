@@ -32,6 +32,8 @@ Events="*res://scripts/events.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/mode=3
+window/size/mode.web=0
+window/stretch/mode.web="canvas_items"
 
 [dotnet]
 
@@ -44,6 +46,11 @@ movie_writer/movie_file="F:/GodotProjs/Proj_Videos/file.avi"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/simplegrasstextured/plugin.cfg")
+
+[filesystem]
+
+import/blender/enabled=false
+import/fbx/enabled=false
 
 [input]
 
@@ -97,6 +104,10 @@ shift={
 [navigation]
 
 3d/default_edge_connection_margin=2.0
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]
 
