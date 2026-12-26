@@ -145,10 +145,10 @@ func _build_controls() -> void:
 	movement_controls.offset_right = 125
 	movement_controls.offset_top = -64
 	movement_controls.offset_bottom = -10
-	_make_hold_button("↶", "ui_left")
-	_make_hold_button("↑", "ui_up")
-	_make_hold_button("↓", "ui_down")
-	_make_hold_button("↷", "ui_right")
+	_make_hold_button("Left", "ui_left")
+	_make_hold_button("Fwd", "ui_up")
+	_make_hold_button("Back", "ui_down")
+	_make_hold_button("Right", "ui_right")
 
 func _make_button(parent: Container, label: String, callback: Callable) -> Button:
 	var button := Button.new()
